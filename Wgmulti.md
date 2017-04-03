@@ -24,7 +24,7 @@ Once the grabboing is done, the program will automatically concat all epg.xml in
 
 
 ### Installation
-1. Download the files **[wgmulti](https://github.com/harrygg/xmltv-tools/blob/master/wgmulti.exe?raw=true)** and ** [wgmulti.exe.config](https://github.com/harrygg/xmltv-tools/blob/master/wgmulti.exe.config?raw=true)** and place them into your WebGrab+Plus folder (It's the one where the WebGrab+Plus.exe exists).
+1. Download the files **[wgmulti](https://github.com/harrygg/xmltv-tools/blob/master/wgmulti.exe?raw=true)** and **[wgmulti.exe.config](https://github.com/harrygg/xmltv-tools/blob/master/wgmulti.exe.config?raw=true)** and place them into your WebGrab+Plus folder (It's the one where the WebGrab+Plus.exe exists).
 2. Run by starting the wgmulti.exe.  
 If started without arguments, the tool will load the configuration from WebGrab's default directory. On Windows systems it is %APPDATA%\ServerCare\WebGrab\, on Linux it's the current working folder.  
 The configuration folder can be passed as an argument:  
