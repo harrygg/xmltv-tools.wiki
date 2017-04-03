@@ -32,10 +32,9 @@ The configuration folder can be passed as an argument:
 
 ### Configuration
 
-The wgmulti.exe.config file contains some configurable parameters:
-* maxAsyncProcesses - the number of maximum instances of WebGrab+ the program can start
-* configDir - default configuration directory
-* showWebGrabConsole - Having this option to "True" will open a command line output window for each instance of WebGrab. 
-* convertTimesToLocal - If set to "False" will leave the programmes timinings unmodified. Otherwise will convert them to the local time of the machine where wgmulti is executed.
-* GroupChannelsBySiteIni - criteria for grouping channels. Defaults to true, meaning that it splits the master WebGrab++.config.xml into multiple files for each siteini. If false, WebGrab++.config.xml will be created fo a number of channels - depending on the MaxChannelsInGroup setting.
-MaxChannelsInGroup - works only if GroupChannelsBySiteIni is set to false. The number of channels that should be added to each newly created WebGrab++.config.xml.
+The wgmulti.exe.config file contains some configurable parameters. The most important are:
+* **MaxAsyncProcesses**- the number of maximum instances of WebGrab+Plus.exe the program can start. By default it's 10, but feel free to increase it if you have good hardware and decent network bandwidth.
+* **GroupChannelsBySiteIni** - criteria for grouping channels. Defaults to true, meaning that it reads the channel entries in the master WebGrab++.config.xml and based on the "siteini" tag, it creates multiple WebGrab++.config.xml files - one per siteini. If set to false, WebGrab++.config.xml will be created for a given number of channels - depending on the _MaxChannelsInGroup_ setting.
+* **ShowWebGrabConsole** - Having this option to "True" will open a command line output window for each instance of WebGrab. Good for debugging purposes.
+* **ConvertTimesToLocal** - If set to "False" will leave the programmes timinings unmodified. Otherwise will convert them to the local time of the machine where wgmulti is executed.
+* **MaxChannelsInGroup** - works only if GroupChannelsBySiteIni is set to false. The number of channels that should be added to each newly created WebGrab++.config.xml.
