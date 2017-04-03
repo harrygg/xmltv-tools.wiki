@@ -13,10 +13,11 @@ To use the tool you need to pass the following arguments:
 
 ``` xmltv_program_copy.exe <input-xml-file> <output-xml-file> <template-xml-file>```
 
-Example:
-xmltv_program_copy.exe epg.xml epg2.xml channels.xml
+Example command line execution:
 
-Example channels.xml template file:
+`xmltv_program_copy.exe epg.xml epg2.xml channels.xml`
+
+Example template file channels.xml:
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <root>
