@@ -1,3 +1,4 @@
+**NOTE! The tool is experimental and might contain bugs. Feel free to report them.**
 
 ## wgmulti
 
