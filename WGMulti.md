@@ -1,7 +1,7 @@
 
 ## wgmulti
 
-wgmulti.exe is a simple accelarator for WebGrab+Plus.exe that can start multiple instances of the WebGrab process and later concatenate the xml output. Also the tool can accept a new JSON based configuration file with multiple siteinis per channel. 
+wgmulti.exe is a simple accelarator for WebGrab+Plus.exe that can start multiple instances of the WebGrab process and later concatenate the xml output. **Also, the tool can accept a new JSON based configuration file with multiple siteinis per channel. **
 
 A couple of the key features:
 
