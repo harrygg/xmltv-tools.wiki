@@ -25,8 +25,10 @@ Once the grabboing is done, the program will automatically concat all epg.xml in
 * Persistant grabbing - When using a JSON configuration file (wgmulti.config.json) instead of the default WebGrab++.config.xml, you can assign multiple siteinis per channel. In case the first siteini doesn't work and there are no programmes grabbed, the grabbing will be restarted with the second siteini. The grabbing process for a channel will be repeated until a program is grabbed or until there are no more siteinis for that channel. A demo JSON config file can found at: **[wgmulti.config.json](https://raw.githubusercontent.com/harrygg/xmltv-tools/master/wgmulti.config.json)**
 
 ### Installation
-1. Download the files **[wgmulti](https://github.com/harrygg/xmltv-tools/blob/master/wgmulti.exe?raw=true)** and **[wgmulti.exe.config](https://github.com/harrygg/xmltv-tools/blob/master/wgmulti.exe.config?raw=true)** and place them into your WebGrab+Plus folder (It's the one where the WebGrab+Plus.exe exists).
-2. Run by starting the wgmulti.exe.  
+1. Download the files **[wgmulti](https://github.com/harrygg/xmltv-tools/blob/master/wgmulti.exe?raw=true)** and **[wgmulti.exe.config](https://github.com/harrygg/xmltv-tools/blob/master/wgmulti.exe.config?raw=true)** ( and **[wgmulti.config.json](https://raw.githubusercontent.com/harrygg/xmltv-tools/master/wgmulti.config.json)**
+ in case you want to take advantage of the benefits of a JSON config) 
+3. Place the files into your WebGrab+Plus folder (It's the one where the WebGrab+Plus.exe exists) or place them anywhere on the file system and add the appropriate settings (WebGrabFolder and ConfigDir) to wgmulti.exe.config file.
+2. Run by starting the wgmulti.exe. 
 If started without arguments, the tool will load the configuration from WebGrab's default directory. On Windows systems it is %APPDATA%\ServerCare\WebGrab\, on Linux it's the current working folder.  
 The configuration folder can be passed as an argument:  
 ``` wgmulti.exe <path-to-configuration-folder> ```
