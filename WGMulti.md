@@ -1,7 +1,7 @@
 
 ## wgmulti
 
-wgmulti.exe is a simple accelarator for WebGrab+Plus.exe that can start multiple instances of the WebGrab process and later concatenates the xml output. 
+wgmulti.exe is a simple accelarator for WebGrab+Plus.exe that can start multiple instances of the WebGrab process and later concatenate the xml output. Also the tool can accept a new JSON based configuration file with multiple siteinis per channel. 
 
 A couple of the key features:
 
@@ -22,6 +22,7 @@ If using the regular WebGrab+Plus.exe, the grabbing will take you 30 channels * 
 If using the wgmulti tool, you will end up with 3 WebGrab++.config.xml with 10 channels each. wgmulti will then start 3 instances of WebGrab+Plus that will work in parallel and grab 3 channels at a time. Ideally the grabbing process will be 3 times faster even though it might depend on many other factors. 
 Once the grabboing is done, the program will automatically concat all epg.xml into one single epg.xml file just like the grabbing was done with a single WebGrab+Plus process.
 
+* Persistant grabbing - When using a JSON configuration file (wgmulti.config.json) in stead of the default WebGrab++.config.xml, you can assign multiple siteinis per channel. In case the first siteini doesn't work and there are no programs grabbed, the grabbing will restart with the second siteini. The grabbing process for a channel will be repeated until a program is grabbed or until there are no more siteinis for that channel. A demo JSON config file can found at: **[wgmulti.config.json](https://raw.githubusercontent.com/harrygg/xmltv-tools/master/wgmulti.config.json)**
 
 ### Installation
 1. Download the files **[wgmulti](https://github.com/harrygg/xmltv-tools/blob/master/wgmulti.exe?raw=true)** and **[wgmulti.exe.config](https://github.com/harrygg/xmltv-tools/blob/master/wgmulti.exe.config?raw=true)** and place them into your WebGrab+Plus folder (It's the one where the WebGrab+Plus.exe exists).
