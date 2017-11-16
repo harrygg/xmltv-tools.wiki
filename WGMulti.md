@@ -38,7 +38,6 @@ The configuration folder can be passed as an argument:
 
 The wgmulti.exe.config file contains some configurable parameters. The most important are:
 * **MaxAsyncProcesses**- the number of maximum instances of WebGrab+Plus.exe the program can start. By default it's 10, but feel free to increase it if you have good hardware and decent network bandwidth.
-* **BuildConfigFromJson** - true or false - whether to use a JSON config file. If false, the default WebGrab++.config.xml config file will be used.
-* **PersistantGrabbing** - If after the initial grabbing a channel has no programmes, the grabbing will be attempted again with the next available siteini until programmes are grabbed or until there are no more siteinis. (Works only when JSON config is used (BuildConfigFromJson is true) and channels have multiple siteinis. )
+* **BuildConfigFromJson** - true or false - whether to use a JSON config file. If false, the default WebGrab++.config.xml config file will be used. A JSON config file enables you to specify multiple siteinis per channel and grabbing will be done in multiple rounds. If after the initial grabbing a channel has no programmes, the grabbing will be attempted again with the next available siteini until programmes are grabbed or until there are no more siteinis.
 * **ShowWebGrabConsole** - Having this option to "True" will open a command line output window for each instance of WebGrab. Good for debugging purposes.
 * **ConvertTimesToLocal** - If set to "False" will leave the programmes timinings unmodified. Otherwise will convert them to the local time of the machine where wgmulti is executed.
