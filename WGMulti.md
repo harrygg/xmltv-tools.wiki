@@ -66,6 +66,7 @@ Simple example:
 }
 
 Complex example - used for copying channel data from other EPG files (that someone already grabbed for you :) ):
+
 {
   "path": "http://path-to-already-existing-epg/epg.xml.gz",
   "site_id": "HBO 1 ID",
