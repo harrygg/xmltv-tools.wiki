@@ -2,14 +2,16 @@
 
 ## wgmulti
 
-wgmulti.exe is a simple accelarator for WebGrab+Plus.exe that can start multiple instances of the WebGrab process and later concatenate the xml output. **Also, the tool can accept a new JSON based configuration file with multiple siteinis per channel. **
+wgmulti.exe is a simple accelarator for WebGrab+Plus.exe that can start multiple instances of the WebGrab process - a single instance per siteini. At the end all channel EPG data is combined in a single epg file.
+
+** The tool now accepts a JSON based configuration file instead of the default WebGrab++.config.xml. It's almost the same as the XML but in JSON format with one great benefit - it allows you to add multiple siteinis per channel. **
 
 A couple of the key features:
 
 * Faster overal grabbing process. 
-Done by splitting the WebGrab master configuration WebGrab++.config.xml file into multiple configuration files. By default (see below for details) a single configuration file is created for every site ini in the master WebGrab++.config.xml file. 
+Done by splitting the WebGrab master configuration WebGrab++.config.xml file into multiple configuration files. By default (see below for details) a single configuration file is created for every siteini in the master WebGrab++.config.xml file. 
 Multiple WebGrab+Plus instances are then started in parallel for each configuration file. 
-After the grabbing finsihes, the resulting xml files are merged into a single file.
+After the grabbing finsihes, all channels xml files are merged into a single file.
 
 * Automatically modifies programmes' timings to local time.
 If your local time is +01:00 and you are grabbing a +00:00 channel then timings will be converted from:
@@ -17,6 +19,8 @@ If your local time is +01:00 and you are grabbing a +00:00 channel then timings 
 ``` <programme start="20170101083000 +0000" stop="20170101093000 +0000" channel="Channel 1"> ```  
 to:  
 ``` <programme start="20170101093000 +0100" stop="20170101103000 +0100" channel="Channel 1"> ```
+
+* Automatically adds offset to programmes' timings.
 
 For instance, let's say you grab programmes for 30 channels - 10 from site1.com, 10 from site2.com and 10 from site3.com and every channel takes 1 minute to be grabbed.
 If using the regular WebGrab+Plus.exe, the grabbing will take you 30 channels * 1 minute = 30 minutes.
@@ -38,6 +42,6 @@ The configuration folder can be passed as an argument:
 
 The wgmulti.exe.config file contains some configurable parameters. The most important are:
 * **MaxAsyncProcesses**- the number of maximum instances of WebGrab+Plus.exe the program can start. By default it's 10, but feel free to increase it if you have good hardware and decent network bandwidth.
-* **BuildConfigFromJson** - true or false - whether to use a JSON config file. If false, the default WebGrab++.config.xml config file will be used. A JSON config file enables you to specify multiple siteinis per channel and grabbing will be done in multiple rounds. If after the initial grabbing a channel has no programmes, the grabbing will be attempted again with the next available siteini until programmes are grabbed or until there are no more siteinis.
+* **UseJsonConfig** - true or false - whether to use a JSON config file. If false, the default WebGrab++.config.xml config file will be used. A JSON config file enables you to specify multiple siteinis per channel and grabbing will be done in multiple rounds. If after the initial grabbing a channel has no programmes, the grabbing will be attempted again with the next available siteini until programmes are grabbed or until there are no more siteinis.
 * **ShowWebGrabConsole** - Having this option to "True" will open a command line output window for each instance of WebGrab. Good for debugging purposes.
 * **ConvertTimesToLocal** - If set to "False" will leave the programmes timinings unmodified. Otherwise will convert them to the local time of the machine where wgmulti is executed.
