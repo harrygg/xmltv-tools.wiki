@@ -45,3 +45,38 @@ The wgmulti.exe.config file contains some configurable parameters. The most impo
 * **UseJsonConfig** - true or false - whether to use a JSON config file. If false, the default WebGrab++.config.xml config file will be used. A JSON config file enables you to specify multiple siteinis per channel and grabbing will be done in multiple rounds. If after the initial grabbing a channel has no programmes, the grabbing will be attempted again with the next available siteini until programmes are grabbed or until there are no more siteinis.
 * **ShowWebGrabConsole** - Having this option to "True" will open a command line output window for each instance of WebGrab. Good for debugging purposes.
 * **ConvertTimesToLocal** - If set to "False" will leave the programmes timinings unmodified. Otherwise will convert them to the local time of the machine where wgmulti is executed.
+
+
+### JSON Configuration file
+
+Once you run the wgmulti.exe tool with the default settings it will automatically convert the WebGrab++.config.xml to wgmulti.config.json. 
+In order to grab with the JSON config file, change the property "UseJsonConfig" in the wgmulti runtime configuraiton file (wgmulti.exe.config) to true.
+
+To add multiple siteinis per channel:
+Open wgmulti.config.json and go to the desired channel
+Add as many siteini elements as you want. The grabbing is done in the order of the siteini elements. If grabbing with the first siteini returns no programmes, the tool will restart the grabbing with the next available siteini in the list. 
+
+Each siteini element has 2 mandatory attributes - "name" and "xmltv_id". Name is the name of the siteini file without the ".ini" extension. "xmltv_id" is the xmltv_id used in the siteini.
+
+Simple example:
+
+{
+  "site_id": "index_hbo",
+  "name": "hbo.bg"
+}
+
+Complex example - used for copying channel data from other EPG files (that someone already grabbed for you :) ):
+{
+  "path": "http://path-to-already-existing-epg/epg.xml.gz",
+  "site_id": "HBO 1 ID",
+  "name": "READY_EPG",
+  "type": "copy"
+}
+
+In the above case, the siteini element has 2 additional attributes - "path" and "type". With this configuration, the wgumlti tool will not use WebGrab to scrub the channel EPG. Instead, it will copy the channel EPG from an already existing xmltv file. The "path" attribute should point to a valid xmltv file in XML or GZIP format. 
+The "site_id" attribute should specify the channel id of the channel we want to copy.
+
+
+
+
+
