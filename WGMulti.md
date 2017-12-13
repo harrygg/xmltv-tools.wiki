@@ -68,24 +68,6 @@ Simple example:
 
 `}`
 
-Complex example - used for copying channel data from other EPG files (that someone already grabbed for you :) ):
-
-`{`
-
-  `"path": "http://path-to-already-existing-epg/epg.xml.gz",`
-
-  `"site_id": "HBO 1 ID",`
-
-  `"name": "READY_EPG",`
-
-  `"type": "copy"`
-
-`}`
-
-In the above case, the siteini element has 2 additional attributes - "path" and "type". With this configuration, the wgumlti tool will not use WebGrab to scrub the channel EPG. Instead, it will copy the channel EPG from an already existing xmltv file. The "path" attribute should point to a valid xmltv file in XML or GZIP format. 
-The "site_id" attribute should specify the channel id of the channel we want to copy.
-
-
 
 
 
